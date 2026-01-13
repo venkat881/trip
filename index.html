@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Trip Expense Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="lockScreen">
+  <h2>Enter PIN</h2>
+  <input type="password" id="pinInput" placeholder="4-digit PIN">
+  <button onclick="unlock()">Unlock</button>
+</div>
+
+<div id="app" class="hidden">
+<header>
+  <h2>Trip Expense Tracker</h2>
+  <button onclick="toggleTheme()">🌙</button>
+</header>
+
+<main>
+
+  <!-- HOME SCREEN -->
+  <section id="homeScreen" class="hidden">
+
+    <!-- First time -->
+    <div id="firstTimeCard" class="card hidden">
+      <h3>Welcome 👋</h3>
+      <p>Create your first trip to start tracking expenses.</p>
+      <button onclick="showCreateProject()">Create First Trip</button>
+    </div>
+
+    <!-- Project list -->
+    <div id="projectList" class="hidden"></div>
+
+    <!-- Create new project -->
+    <div id="newProjectCard" class="card hidden">
+      <button onclick="showCreateProject()">➕ Create New Project</button>
+    </div>
+    <!-- BACKUP / RESTORE -->
+<div class="card">
+  <h3>Backup & Restore</h3>
+
+  <button onclick="exportBackup()">Export Backup</button>
+
+  <input
+    type="file"
+    accept=".json"
+    onchange="importBackup(event)"
+    style="margin-top:10px;"
+  />
+</div>
+
+  </section>
+
+  <!-- CREATE PROJECT -->
+  <section id="createProjectScreen" class="card hidden">
+    <h3>Create Project</h3>
+    <input id="pname" placeholder="Project Name">
+    <input id="budget" type="number" placeholder="Total Budget">
+    <button onclick="createProject()">Create</button>
+  </section>
+
+  <!-- PROJECT DASHBOARD -->
+  <section id="projectScreen" class="hidden">
+    <div class="card">
+      <h3 id="projectTitle"></h3>
+      <p id="remaining"></p>
+    </div>
+
+    <div class="card">
+      <h3>Add / Edit Expense</h3>
+      <input id="ename" placeholder="Expense Name">
+      <input id="amount" type="number" placeholder="Amount">
+      <button onclick="addOrUpdateExpense()">Save</button>
+    </div>
+
+    <div class="card">
+      <h3>Expenses</h3>
+      <ul id="list"></ul>
+    </div>
+
+    <div class="card">
+      <h3>Daily Summary</h3>
+      <ul id="daily"></ul>
+    </div>
+
+    <button onclick="goHome()">⬅ Back</button>
+  </section>
+
+</main>
+
+</div>
+
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>

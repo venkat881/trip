@@ -1,0 +1,62 @@
+
+body {
+  font-family: system-ui;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+:root {
+  --bg: #f4f6f8;
+  --card: #fff;
+  --text: #000;
+}
+.dark {
+  --bg: #121212;
+  --card: #1e1e1e;
+  --text: #fff;
+}
+.hidden { display: none; }
+
+header {
+  background: #007bff;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.card {
+  background: var(--card);
+  margin: 15px;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+}
+
+button {
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+}
+
+#lockScreen {
+  text-align: center;
+  padding: 40px;
+}
+.card {
+  margin-bottom: 16px;
+}
+
+.project-card {
+  padding: 15px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 4px 10px rgba(0,0,0,.08);
+  margin-bottom: 12px;
+}
